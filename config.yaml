@@ -1,0 +1,41 @@
+# Rename to config.yaml and edit placeholders.
+# SMTP config (use Gmail with App Password)
+smtp:
+  server: smtp.sendgrid.net
+  port: 587
+  username: "apikey"
+  password: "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"   # your SendGrid API key
+  from_email: "jobalertsforft@gmail.com"
+  to_emails: "jobalertsforft@gmail.com"  # or any other recipient
+
+
+# Seen IDs storage
+state_file: "state.json"
+resurface_days: 14
+
+# Targets can be:
+#  - Greenhouse: platform=greenhouse, slug=<company>
+#  - Lever:      platform=lever, slug=<company>
+#  - Selenium:   platform=selenium, url=<full careers page URL>, optional selectors
+#
+# For Amazon, we use Selenium generic scraping against the page you provided.
+targets:
+  - platform: greenhouse
+    slug: coinbase
+    keywords: ["analytics", "data", "engineer", "intern"]
+
+  # Example Selenium target for Amazon
+  - platform: selenium
+    company: "Amazon (University Jobs)"
+    url: "https://www.amazon.jobs/content/en/career-programs/university/jobs-for-grads?country%5B%5D=US"
+    keywords: ["analytics", "data", "engineer", "intern"]
+    selectors:
+      # grab only anchors that look like real job links
+      card: 'a[href*="amazon.jobs/"]'
+      title: null
+      location: null
+    # Optional CSS overrides if you want to be more precise later:
+    # selectors:
+    #   card: "a[data-testid='job-link'], a.job-link"     # example guesses
+    #   title: ".job-title"                               # example guesses
+    #   location: ".job-location"                         # example guesses
